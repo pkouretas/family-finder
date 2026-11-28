@@ -1,0 +1,313 @@
+:root {
+  --bg: #fff8ec;
+  --card: #ffffff;
+  --ink: #2b2a4c;
+  --muted: #66647f;
+  --accent: #5b4bdb;
+  --accent-soft: #eeebff;
+  --line: #e4dfd2;
+  --danger: #b3261e;
+  --blood: #d32f2f;
+  --married: #1e6fd9;
+}
+
+* { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  padding: 1rem;
+  background: var(--bg);
+  color: var(--ink);
+  font: 1.125rem/1.5 ui-rounded, "SF Pro Rounded", "Comic Neue", system-ui, sans-serif;
+}
+
+header, main {
+  max-width: 52rem;
+  margin: 0 auto;
+}
+
+header { text-align: center; }
+
+.languages { display: flex; justify-content: flex-end; gap: 0.5rem; }
+
+.languages button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.35rem 0.5rem;
+  border-width: 3px;
+  border-color: transparent;
+}
+
+.languages svg {
+  width: 2.25rem;
+  height: 1.5rem;
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+/* The chosen language is framed; the other is faded. */
+.languages button[aria-pressed="true"] { border-color: var(--accent); }
+.languages button[aria-pressed="false"] { opacity: 0.55; }
+
+h1 { margin-bottom: 0; font-size: 2.2rem; }
+h2 { margin-top: 0; font-size: 1.35rem; }
+
+.card {
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 1.25rem;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+label, legend { font-weight: 600; }
+
+input[type="text"], select {
+  width: 100%;
+  min-height: 3rem;
+  margin: 0.25rem 0 1rem;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--card);
+  color: inherit;
+  font: inherit;
+}
+
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0 0 1rem;
+}
+
+.sentence {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem 0.5rem;
+  margin-bottom: 1rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.part {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* Keeps the 's close to the name it belongs to. */
+[lang="en"] .part[data-part="of"] { gap: 0.1rem; }
+
+.pre:empty, .post:empty { display: none; }
+
+/* The gaps to fill in. */
+.sentence input[type="text"], .sentence select {
+  width: 12rem;
+  margin: 0;
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Radio buttons drawn as large tappable tiles. */
+.choice { position: relative; display: inline-block; margin: 0.25rem 0.25rem 0 0; }
+
+.choice input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.choice span {
+  display: block;
+  padding: 0.65rem 1rem;
+  border: 2px solid var(--line);
+  border-radius: 0.75rem;
+  text-align: center;
+  font-weight: 500;
+}
+
+.choice input:checked + span {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 700;
+}
+
+.choice input:focus-visible + span,
+button:focus-visible,
+input[type="text"]:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button {
+  min-height: 3rem;
+  padding: 0.5rem 1.25rem;
+  border: 2px solid var(--accent);
+  border-radius: 0.75rem;
+  background: var(--card);
+  color: var(--accent);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button.primary {
+  display: block;
+  width: 100%;
+  margin-top: 0.75rem;
+  background: var(--accent);
+  color: #fff;
+}
+
+.error { color: var(--danger); font-weight: 600; }
+.error:empty { display: none; }
+
+.tree { overflow-x: auto; }
+.tree:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.tree svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+
+.tree text { text-anchor: middle; fill: var(--ink); }
+.tree .face { font-size: 22px; }
+.tree .name { font-size: 15px; font-weight: 600; }
+.tree .heart { font-size: 15px; dominant-baseline: central; }
+
+.person rect { stroke-width: 2; }
+.person.f rect { fill: #fdeaf3; stroke: #e59ac0; }
+.person.m rect { fill: #e5f2fd; stroke: #85bce6; }
+
+/* The two people chosen in section 3. */
+.person.focus rect { stroke: var(--accent); stroke-width: 4; }
+
+.focus-layer { pointer-events: none; }
+
+.focus-line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 0 9;
+}
+
+.eye circle { fill: var(--card); stroke: var(--accent); stroke-width: 2; }
+.tree .eye text { font-size: 15px; dominant-baseline: central; }
+
+.line { fill: none; stroke-width: 3; stroke-linejoin: round; }
+.line.married { stroke: var(--married); }
+.line.sibling, .line.child { stroke: var(--blood); stroke-linecap: round; }
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1.25rem;
+  margin: 0.75rem 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.95rem;
+}
+
+.key {
+  display: inline-block;
+  width: 1.75rem;
+  vertical-align: middle;
+  border-top: 3px solid;
+}
+
+.key.blood { border-color: var(--blood); }
+.key.married { border-color: var(--married); }
+
+#tree-hint { text-align: center; }
+
+#facts { list-style: none; margin: 0; padding: 0; }
+
+.fact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.35rem 0;
+  overflow-wrap: anywhere;
+}
+
+button.remove {
+  flex: none;
+  width: 3rem;
+  padding: 0;
+  border-color: var(--line);
+  color: var(--muted);
+}
+
+.empty { color: var(--muted); }
+
+/* The gap that the app fills in. */
+.answer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 12rem;
+  min-height: 3rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 0.75rem;
+  background: var(--accent);
+  color: #fff;
+  text-align: center;
+}
+
+.reverse {
+  margin: 0 0 0.5rem;
+  text-align: center;
+  font-size: 1.2rem;
+}
+
+.reverse:empty { display: none; }
+.reverse strong { color: var(--accent); }
+
+/* Greek has more words around the gaps, so the gaps are a little narrower. */
+:root[lang="el"] .sentence input[type="text"],
+:root[lang="el"] .sentence select { width: 11rem; }
+:root[lang="el"] .answer { min-width: 11rem; }
+
+#compare-note { margin: 0; text-align: center; }
+#compare-note:empty { display: none; }
+
+summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+
+/* A section title with icon buttons in the top right corner. */
+.card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.card-head h2 { margin: 0; }
+.tools { display: flex; flex: none; gap: 0.5rem; }
+
+button.icon {
+  width: 3rem;
+  padding: 0;
+  border-color: var(--line);
+}
+
+/* Start over: a big round button with a broom. */
+.reset {
+  display: block;
+  width: 4rem;
+  height: 4rem;
+  margin: 0 auto 2rem;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 1.9rem;
+}

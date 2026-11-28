@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Family Finder</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Text marked with data-i18n comes from js/i18n.js. -->
+  <header>
+    <div class="languages" role="group" aria-label="Language / Γλώσσα">
+      <button type="button" data-lang="en" lang="en" aria-label="English" title="English">
+        <!-- Union Jack -->
+        <svg viewBox="0 0 60 30" preserveAspectRatio="none" aria-hidden="true">
+          <clipPath id="uk-diagonals">
+            <path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/>
+          </clipPath>
+          <path d="M0,0v30h60v-30z" fill="#012169"/>
+          <path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/>
+          <path d="M0,0L60,30M60,0L0,30" clip-path="url(#uk-diagonals)" stroke="#c8102e" stroke-width="4"/>
+          <path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/>
+          <path d="M30,0v30M0,15h60" stroke="#c8102e" stroke-width="6"/>
+        </svg>
+      </button>
+      <button type="button" data-lang="el" lang="el" aria-label="Ελληνικά" title="Ελληνικά">
+        <!-- Greek flag: nine stripes and a cross -->
+        <svg viewBox="0 0 27 18" aria-hidden="true">
+          <path d="M0,0h27v18H0z" fill="#0d5eaf"/>
+          <path d="M0,3h27M0,7h27M0,11h27M0,15h27" stroke="#fff" stroke-width="2"/>
+          <path d="M0,0h10v10H0z" fill="#0d5eaf"/>
+          <path d="M5,0v10M0,5h10" stroke="#fff" stroke-width="2"/>
+        </svg>
+      </button>
+    </div>
+    <h1><span aria-hidden="true">🌳</span> <span data-i18n="title"></span></h1>
+    <p data-i18n="tagline"></p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2 data-i18n="tellHeading"></h2>
+      <form id="fact-form" novalidate>
+        <div id="fact-sentence" class="sentence">
+          <span class="part" data-part="who">
+            <span class="pre"></span>
+            <input id="who" type="text" maxlength="30" autocomplete="off" data-i18n-placeholder="namePlaceholder" data-i18n-label="whoLabel" list="known-names">
+            <span class="post"></span>
+          </span>
+          <span class="part" data-part="of">
+            <span class="pre"></span>
+            <input id="of" type="text" maxlength="30" autocomplete="off" data-i18n-placeholder="namePlaceholder" data-i18n-label="ofLabel" list="known-owners">
+            <span class="post"></span>
+          </span>
+          <span class="part" data-part="relation">
+            <span class="pre"></span>
+            <select id="relation" data-i18n-label="relationLabel"></select>
+            <span class="post"></span>
+          </span>
+        </div>
+        <datalist id="known-names"></datalist>
+        <datalist id="known-owners"></datalist>
+
+        <fieldset id="of-gender" class="choices" hidden>
+          <legend id="of-gender-question"></legend>
+          <label class="choice"><input type="radio" name="of-gender" value="f"><span data-i18n="girl"></span></label>
+          <label class="choice"><input type="radio" name="of-gender" value="m"><span data-i18n="boy"></span></label>
+        </fieldset>
+
+        <p id="error" class="error" role="alert"></p>
+        <button type="submit" class="primary" data-i18n="add"></button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="treeHeading"></h2>
+      <div id="tree" class="tree" tabindex="0" role="region" data-i18n-label="treeHeading"></div>
+      <ul class="legend">
+        <li data-kinds="sibling child"><span class="key blood" aria-hidden="true"></span> <span data-i18n="blood"></span></li>
+        <li data-kinds="married"><span class="key married" aria-hidden="true"></span> 💙 <span data-i18n="married"></span></li>
+      </ul>
+      <p id="tree-hint" class="empty" data-i18n="treeHint"></p>
+      <details id="facts-panel">
+        <summary data-i18n="edit"></summary>
+        <ul id="facts"></ul>
+      </details>
+    </section>
+
+    <section class="card" id="compare" hidden>
+      <div class="card-head">
+        <h2 data-i18n="compareHeading"></h2>
+        <div class="tools">
+          <button type="button" id="compare-swap" class="icon" data-i18n-label="swap" data-i18n-title="swap">🔄</button>
+          <button type="button" id="compare-clear" class="icon" data-i18n-label="clear" data-i18n-title="clear">✖️</button>
+        </div>
+      </div>
+      <div id="compare-sentence" class="sentence">
+        <span class="part" data-part="who">
+          <span class="pre"></span>
+          <select id="compare-who" data-i18n-label="whoLabel"></select>
+          <span class="post"></span>
+        </span>
+        <span class="part" data-part="of">
+          <span class="pre"></span>
+          <select id="compare-of" data-i18n-label="ofLabel"></select>
+          <span class="post"></span>
+        </span>
+        <span class="part" data-part="relation">
+          <span class="pre"></span>
+          <output id="compare-answer" class="answer" for="compare-who compare-of"></output>
+          <span class="post"></span>
+        </span>
+      </div>
+      <p id="compare-reverse" class="reverse" aria-live="polite"></p>
+      <p id="compare-note" class="empty"></p>
+    </section>
+
+    <button type="button" id="reset" class="reset" data-i18n-label="reset" data-i18n-title="reset">🧹</button>
+  </main>
+
+  <script src="js/kinship.js"></script>
+  <script src="js/tree.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
