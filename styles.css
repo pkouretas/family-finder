@@ -1,14 +1,45 @@
+/* Calm, Scandinavian-style colours: warm paper, slate ink, one fjord-blue
+   accent and soft clay for blood lines. Dark mode swaps the same names. */
 :root {
-  --bg: #fff8ec;
+  color-scheme: light dark;
+
+  --bg: #f6f4ef;
   --card: #ffffff;
-  --ink: #2b2a4c;
-  --muted: #66647f;
-  --accent: #5b4bdb;
-  --accent-soft: #eeebff;
-  --line: #e4dfd2;
-  --danger: #b3261e;
-  --blood: #d32f2f;
-  --married: #1e6fd9;
+  --ink: #2f3a45;
+  --muted: #6b7682;
+  --accent: #4a6f8a;
+  --accent-soft: #e7eef3;
+  --on-accent: #ffffff;
+  --line: #e4dfd6;
+  --shadow: 0 1px 2px rgb(47 58 69 / 0.05), 0 6px 20px rgb(47 58 69 / 0.06);
+  --danger: #b04a3c;
+  --blood: #c4876a;
+  --married: #7196b2;
+  --girl-fill: #f9eaed;
+  --girl-edge: #dba8b3;
+  --boy-fill: #e8f0f6;
+  --boy-edge: #9dbad0;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1b2026;
+    --card: #242a32;
+    --ink: #e9e6e0;
+    --muted: #a2abb5;
+    --accent: #8fb3cc;
+    --accent-soft: #2b3946;
+    --on-accent: #1b2026;
+    --line: #353d47;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.25), 0 6px 20px rgb(0 0 0 / 0.2);
+    --danger: #e58b7d;
+    --blood: #d49d80;
+    --married: #8fb3cc;
+    --girl-fill: #3a2b31;
+    --girl-edge: #b98591;
+    --boy-fill: #263440;
+    --boy-edge: #7d9db5;
+  }
 }
 
 * { box-sizing: border-box; }
@@ -17,18 +48,19 @@
 
 body {
   margin: 0;
-  padding: 1rem;
+  padding: 1.5rem 1rem;
   background: var(--bg);
   color: var(--ink);
-  font: 1.125rem/1.5 ui-rounded, "SF Pro Rounded", "Comic Neue", system-ui, sans-serif;
+  font: 1.125rem/1.55 "Avenir Next", Avenir, "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
 header, main {
-  max-width: 52rem;
+  max-width: 50rem;
   margin: 0 auto;
 }
 
-header { text-align: center; }
+header { text-align: center; margin-bottom: 2rem; }
 
 .languages { display: flex; justify-content: flex-end; gap: 0.5rem; }
 
@@ -38,29 +70,44 @@ header { text-align: center; }
   justify-content: center;
   min-height: 2.75rem;
   padding: 0.35rem 0.5rem;
-  border-width: 3px;
-  border-color: transparent;
+  border: 2px solid transparent;
+  background: transparent;
 }
 
 .languages svg {
   width: 2.25rem;
   height: 1.5rem;
+  border-radius: 3px;
   box-shadow: 0 0 0 1px var(--line);
 }
 
 /* The chosen language is framed; the other is faded. */
 .languages button[aria-pressed="true"] { border-color: var(--accent); }
-.languages button[aria-pressed="false"] { opacity: 0.55; }
+.languages button[aria-pressed="false"] { opacity: 0.5; }
 
-h1 { margin-bottom: 0; font-size: 2.2rem; }
-h2 { margin-top: 0; font-size: 1.35rem; }
+h1 {
+  margin: 0.5rem 0 0;
+  font-size: 2.4rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+header p { margin: 0.25rem 0 0; color: var(--muted); }
+
+h2 {
+  margin-top: 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
 
 .card {
   background: var(--card);
-  border: 2px solid var(--line);
+  border: 1px solid var(--line);
   border-radius: 1.25rem;
-  padding: 1.25rem;
-  margin-bottom: 1rem;
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
 }
 
 label, legend { font-weight: 600; }
@@ -70,7 +117,7 @@ input[type="text"], select {
   min-height: 3rem;
   margin: 0.25rem 0 1rem;
   padding: 0.5rem 0.75rem;
-  border: 2px solid var(--line);
+  border: 1.5px solid var(--line);
   border-radius: 0.75rem;
   background: var(--card);
   color: inherit;
@@ -91,7 +138,7 @@ fieldset {
   gap: 0.75rem 0.5rem;
   margin-bottom: 1rem;
   font-size: 1.35rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .part {
@@ -109,11 +156,13 @@ fieldset {
 .sentence input[type="text"], .sentence select {
   width: 12rem;
   margin: 0;
-  border-color: var(--accent);
+  border-color: transparent;
   background-color: var(--accent-soft);
   font-weight: 600;
   text-align: center;
 }
+
+.sentence input[type="text"]::placeholder { color: var(--muted); font-weight: 500; }
 
 /* Radio buttons drawn as large tappable tiles. */
 .choice { position: relative; display: inline-block; margin: 0.25rem 0.25rem 0 0; }
@@ -128,8 +177,8 @@ fieldset {
 
 .choice span {
   display: block;
-  padding: 0.65rem 1rem;
-  border: 2px solid var(--line);
+  padding: 0.65rem 1.1rem;
+  border: 1.5px solid var(--line);
   border-radius: 0.75rem;
   text-align: center;
   font-weight: 500;
@@ -138,7 +187,7 @@ fieldset {
 .choice input:checked + span {
   border-color: var(--accent);
   background: var(--accent-soft);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .choice input:focus-visible + span,
@@ -153,21 +202,40 @@ summary:focus-visible {
 button {
   min-height: 3rem;
   padding: 0.5rem 1.25rem;
-  border: 2px solid var(--accent);
+  border: 1.5px solid var(--line);
   border-radius: 0.75rem;
   background: var(--card);
-  color: var(--accent);
+  color: var(--ink);
   font: inherit;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
 }
+
+button:hover { background: var(--accent-soft); }
 
 button.primary {
   display: block;
   width: 100%;
   margin-top: 0.75rem;
+  border-color: var(--accent);
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
+}
+
+button.primary:hover { filter: brightness(1.08); }
+
+/* Line icons drawn in the text colour. */
+button svg {
+  display: block;
+  width: 1.4rem;
+  height: 1.4rem;
+  margin: auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .error { color: var(--danger); font-weight: 600; }
@@ -182,12 +250,12 @@ button.primary {
 .tree .name { font-size: 15px; font-weight: 600; }
 .tree .heart { font-size: 15px; dominant-baseline: central; }
 
-.person rect { stroke-width: 2; }
-.person.f rect { fill: #fdeaf3; stroke: #e59ac0; }
-.person.m rect { fill: #e5f2fd; stroke: #85bce6; }
+.person rect { stroke-width: 1.5; }
+.person.f rect { fill: var(--girl-fill); stroke: var(--girl-edge); }
+.person.m rect { fill: var(--boy-fill); stroke: var(--boy-edge); }
 
 /* The two people chosen in section 3. */
-.person.focus rect { stroke: var(--accent); stroke-width: 4; }
+.person.focus rect { stroke: var(--accent); stroke-width: 3.5; }
 
 .focus-layer { pointer-events: none; }
 
@@ -202,7 +270,7 @@ button.primary {
 .eye circle { fill: var(--card); stroke: var(--accent); stroke-width: 2; }
 .tree .eye text { font-size: 15px; dominant-baseline: central; }
 
-.line { fill: none; stroke-width: 3; stroke-linejoin: round; }
+.line { fill: none; stroke-width: 2.5; stroke-linejoin: round; }
 .line.married { stroke: var(--married); }
 .line.sibling, .line.child { stroke: var(--blood); stroke-linecap: round; }
 
@@ -215,13 +283,14 @@ button.primary {
   padding: 0;
   list-style: none;
   font-size: 0.95rem;
+  color: var(--muted);
 }
 
 .key {
   display: inline-block;
   width: 1.75rem;
   vertical-align: middle;
-  border-top: 3px solid;
+  border-top: 2.5px solid;
 }
 
 .key.blood { border-color: var(--blood); }
@@ -229,14 +298,15 @@ button.primary {
 
 #tree-hint { text-align: center; }
 
-#facts { list-style: none; margin: 0; padding: 0; }
+#facts { list-style: none; margin: 0.75rem 0 0; padding: 0; }
 
 .fact {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  padding: 0.35rem 0;
+  padding: 0.4rem 0;
+  border-top: 1px solid var(--line);
   overflow-wrap: anywhere;
 }
 
@@ -244,7 +314,6 @@ button.remove {
   flex: none;
   width: 3rem;
   padding: 0;
-  border-color: var(--line);
   color: var(--muted);
 }
 
@@ -260,7 +329,7 @@ button.remove {
   padding: 0.4rem 0.75rem;
   border-radius: 0.75rem;
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   text-align: center;
 }
 
@@ -298,16 +367,21 @@ summary { cursor: pointer; color: var(--accent); font-weight: 600; }
 button.icon {
   width: 3rem;
   padding: 0;
-  border-color: var(--line);
+  color: var(--muted);
 }
 
-/* Start over: a big round button with a broom. */
+button.icon:hover { color: var(--ink); }
+
+/* Start over: a big round button. */
 .reset {
   display: block;
-  width: 4rem;
-  height: 4rem;
-  margin: 0 auto 2rem;
+  width: 3.75rem;
+  height: 3.75rem;
+  margin: 0.5rem auto 2rem;
   padding: 0;
   border-radius: 50%;
-  font-size: 1.9rem;
+  color: var(--muted);
+  box-shadow: var(--shadow);
 }
+
+.reset svg { width: 1.6rem; height: 1.6rem; }
